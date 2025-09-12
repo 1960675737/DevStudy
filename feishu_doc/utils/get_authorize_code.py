@@ -34,7 +34,7 @@ def login():
     # 生成并保存 CSRF 防护用的 state
     state = secrets.token_urlsafe(16)
     session["oauth_state"] = state
-    scope = "offline_access base:app:create offline_access"
+    scope = "offline_access base:app:create offline_access sheets:spreadsheet:create"
 
     auth_url = (
         "https://open.feishu.cn/open-apis/authen/v1/index"
