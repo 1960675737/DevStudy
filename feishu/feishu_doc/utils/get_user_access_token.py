@@ -141,5 +141,6 @@ def load_tokens() -> dict:
 if __name__ == '__main__':
     # get_valid_access_token()
     tokens = get_initial_token(INITIAL_AUTH_CODE)
+    print(tokens)
     save_tokens(tokens)
 

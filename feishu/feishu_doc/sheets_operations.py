@@ -32,8 +32,8 @@ def create_spreadsheets_by_SDK(title, folder_token="CdDlf5PHMl0fPVdN6OvcbqCJnpd"
     # 构造请求对象
     request: CreateSpreadsheetRequest = CreateSpreadsheetRequest.builder() \
         .request_body(Spreadsheet.builder()
-            .title("Sales sheet1111")
-            .folder_token("CdDlf5PHMl0fPVdN6OvcbqCJnpd")
+            .title(title)
+            .folder_token(folder_token)
             .build()) \
         .build()
 
@@ -69,9 +69,39 @@ def create_spreadsheets_by_requests(title, folder_token="CdDlf5PHMl0fPVdN6OvcbqC
     return response.json()
 
 
+def create_sheets_in_spreadsheet(spreadsheet_token, title):
+    url = f"https://open.feishu.cn/open-apis/sheets/v2/spreadsheets/{spreadsheet_token}/sheets_batch_update"
+    auth_token = get_valid_access_token()  # 获取有效的用户访问令牌
+    headers = {
+        'Authorization': f'Bearer {auth_token}',
+        'Content-Type': 'application/json; charset=utf-8'
+    }
+    json = {
+        "requests": [
+            {
+              "addSheet": {
+                "properties": {
+                  "title": title,
+                  "index": 1
+                }
+              }
+            }
+        ]
+    }
+    response = requests.post(url, headers=headers, json=json)
+    result = response.json()
+    print(result)
+    if result.get("code") != 0:
+        raise Exception(f"API调用失败：code={result['code']}, msg={result['msg']}")
+    print(f"新建工作表成功: {title}")
+    return result
+
+
+
 
 if __name__ == '__main__':
-    title = "XCJ的测试电子表格-3"
+    spreadsheet_token = "LqSws23xAh5vAZt8xcackctRnxf"
+    title = "XCJ的测试sheet"
     # result = create_spreadsheets_by_requests(title)
     # print(result)
-    create_spreadsheets_by_SDK(title)
+    create_sheets_in_spreadsheet(spreadsheet_token, title)
